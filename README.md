@@ -2,30 +2,38 @@
 
 **GHX Studio** — AI voice cloning studio.
 
-## Migration branch
+## Kaggle Edition
 
-This branch prepares the Kaggle edition for the existing GHX Cloudflare access backend. The updated notebook artifact is supplied separately as `GHX_VOICE_STUDIO_KAGGLE.ipynb`; it should be committed to this branch after the notebook artifact is reviewed and downloaded.
+The Cloudflare-connected Kaggle notebook is available here:
 
-## Cloudflare access contract
+- [GHX Voice Studio — Kaggle Edition](GHX_VOICE_STUDIO_KAGGLE.ipynb)
 
-- Existing Worker: `ghx-voice-studio-server`
-- Public route: `POST /api/access`
-- JSON request: `{"email":"registered@gmail.com"}`
-- The Worker checks the existing D1 client record, active state, expiry, and global access switch.
+### Run on Kaggle
 
-The Kaggle notebook no longer uses Google Sheets, Apps Script, an Apps Script secret, or an access code. Existing D1 clients/admins and the Worker are not modified by this notebook-side migration.
+1. Open the notebook in Kaggle.
+2. Set Accelerator to GPU (T4/P100) and turn Internet ON.
+3. Run Step 1 to verify your registered Gmail with GHX Cloudflare Access.
+4. Run Step 2 to install dependencies and verify GPU.
+5. Run Step 3 to launch the studio.
 
-## Session safeguards
+## Access control
 
-- Idle timeout: 10 minutes when no generation is running.
-- Hard session cap: 120 minutes, including active generation.
-- Session timer begins when the Gradio app is ready; model startup time is excluded.
-- Manual Disconnect remains available.
+The Kaggle edition uses the existing GHX Cloudflare Worker endpoint:
 
-## Branch safety
+`POST https://ghx-voice-studio-server.autoflow-ghx.workers.dev/api/access`
 
-- `main`: original Colab version, untouched.
-- `backup-original-working-2026-12-01`: backup snapshot of the original working repository.
+It verifies the registered email against the existing Cloudflare D1 records. Google Sheets, Google Apps Script, Apps Script secrets, and sheet-template setup are not used by the Kaggle edition.
+
+## Session controls
+
+- 10-minute idle auto-disconnect.
+- 120-minute maximum session duration, including active generation.
+- Manual Disconnect button.
+
+## Branches
+
+- `main`: original Colab version, unchanged.
+- `backup-original-working-2026-12-01`: verified original backup snapshot.
 - `cloudflare-kaggle-migration-2026-12-01`: Cloudflare/Kaggle migration branch.
 
-Never commit Worker secrets, admin passwords, setup tokens, or customer data.
+The existing Cloudflare Worker and D1 records are not changed by this notebook update.

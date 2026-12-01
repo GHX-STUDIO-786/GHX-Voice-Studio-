@@ -1,121 +1,38 @@
 # GHX VOICE STUDIO
 
-**Advanced AI Voice Studio** by **GHX Studio** — Voice Cloning & Text-to-Speech in **600+ languages**.
+**GHX Studio** — AI voice cloning studio with the Kaggle runtime edition.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GHX-STUDIO-786/GHX-Voice-Studio-/blob/main/GHX_VOICE_STUDIO.ipynb)
-[![License](https://img.shields.io/badge/license-Private-red.svg)]()
-[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)]()
-[![Gradio](https://img.shields.io/badge/UI-Gradio-orange.svg)]()
+## Kaggle edition
 
----
+The Kaggle notebook is maintained as `GHX_VOICE_STUDIO_KAGGLE.ipynb`. Select a GPU accelerator and enable Internet in Kaggle, then run its three cells in order:
 
-## Features
+1. Verify your registered Gmail against the GHX Cloudflare access service.
+2. Install the runtime dependencies and verify CUDA.
+3. Launch the Gradio studio.
 
-| Feature | Detail |
-|---------|--------|
-| **Text to Speech** | 600+ languages, voice design presets |
-| **Voice Cloning** | 3–10 sec reference audio, zero-shot |
-| **Save Voice** | Save cloned voices and reuse in TTS |
-| **Subtitles** | Optional SRT generation |
-| **Output** | 320 kbps MP3 download |
-| **Access control** | Paid / subscription via Google Sheet |
+## Access control
 
----
+The Kaggle edition uses the existing GHX Cloudflare Worker:
 
-## Quick Start (Users)
+- Service: `ghx-voice-studio-server`
+- Public access route: `POST /api/access`
+- Request JSON: `{"email":"registered@gmail.com"}`
+- Success response: `{"status":"ok","plan":"…","expires":"…"}`
 
-1. Click **Open in Colab** above (or open `GHX_VOICE_STUDIO.ipynb`).
-2. **Runtime → Change runtime type → GPU (T4)** → Save.
-3. **Step 1:** Enter your **registered Gmail** → Run the cell.
-4. Wait for `Access Granted`.
-5. **Step 2:** Run the cell (first time ~2–3 minutes).
-6. Open the public **`.gradio.live`** link and use the studio.
+The Worker checks the existing D1 client records, active status, expiry, and global access switch. Existing D1 data and admin accounts are retained. The Kaggle notebook does not use Google Sheets, Apps Script, a shared secret, or an access code.
 
-### Requirements
+## Session controls
 
-- A Gmail that the owner has added to the access list.
-- Google Colab account with GPU runtime.
+- Idle auto-disconnect: 10 minutes without activity.
+- Maximum session duration: 120 minutes, including active generation.
+- Manual Disconnect button is available in the studio.
 
-### Support
+The maximum-duration watchdog is enforced even while a generation callback is running. The session clock starts when the Gradio app is ready, so model loading time does not consume the user's active session.
 
-- **WhatsApp:** [0341-4657696](https://wa.me/923414657696)
+## Repository safety
 
----
+- `main` remains the original Colab version.
+- `backup-original-working-2026-12-01` is the untouched backup snapshot.
+- `cloudflare-kaggle-migration-2026-12-01` is the migration work branch.
 
-## For Owner (GHX Studio)
-
-### Repo files
-
-```
-GHX-Voice-Studio-/
-├── GHX_VOICE_STUDIO.ipynb      # Main Colab notebook
-├── GHX_Access_Control_AppsScript.gs  # Access API (reference copy)
-├── GHX_Sheet_Template_README.txt  # Sheet setup notes
-└── README.md
-```
-
-### Add a new customer
-
-1. Open your **Google Sheet** (linked to Apps Script).
-2. Add a new row:
-
-| Email | Plan | Expires | Active |
-|-------|------|---------|--------|
-| client@gmail.com | monthly | 2026-12-31 | YES |
-
-3. Send the client:
-   - This repo’s **Open in Colab** link
-   - Instruction to use the **same Gmail** in Step 1
-
-### Disable a customer
-
-- Set **Active** = `NO`, or set **Expires** to a past date.
-
-### Master off switch
-
-- Sheet cell **F1** = `OFF` → blocks everyone.
-
-### Access API
-
-- Web App URL is already set inside the notebook Step 1 cell.
-- Secret key: `ghx_secure_key_2026` (must match Apps Script `SECRET_KEY`).
-
----
-
-## Push to GitHub (first time)
-
-```bash
-# 1) Create empty repo on GitHub named: GHX-Voice-Studio-
-# 2) On your PC:
-
-git clone https://github.com/GHX-STUDIO-786/GHX-Voice-Studio-.git
-cd GHX-Voice-Studio-
-
-# Copy these files into the folder:
-#   GHX_VOICE_STUDIO.ipynb
-#   GHX_Access_Control_AppsScript.gs
-#   GHX_Sheet_Template_README.txt
-#   README.md
-
-git add .
-git commit -m "GHX VOICE STUDIO by GHX Studio"
-git push -u origin main
-```
-
-Working Colab URL format:
-
-```text
-https://colab.research.google.com/github/GHX-STUDIO-786/GHX-Voice-Studio-/blob/main/GHX_VOICE_STUDIO.ipynb
-```
-
----
-
-## License & use
-
-Private tool by **GHX Studio**.  
-Only clone voices you have permission to use.  
-Unauthorized redistribution is not allowed.
-
----
-
-**Developed by GHX Studio** · WhatsApp [0341-4657696](https://wa.me/923414657696)
+Do not put Worker secrets, admin passwords, setup tokens, or customer data in this repository.

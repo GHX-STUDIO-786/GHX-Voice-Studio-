@@ -7,7 +7,7 @@
     <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab">
   </a>
   &nbsp;
-  <a href="https://www.kaggle.com/code/new?kernel=https://github.com/GHX-STUDIO-786/GHX-Voice-Studio-/blob/main/GHX_VOICE_STUDIO_KAGGLE.ipynb">
+  <a href="https://www.kaggle.com/kernels/welcome?src=https%3A%2F%2Fgithub.com%2FGHX-STUDIO-786%2FGHX-Voice-Studio-%2Fblob%2Fmain%2FGHX_VOICE_STUDIO_KAGGLE.ipynb">
     <img src="https://kaggle.com/static/images/open-in-kaggle.svg" alt="Open in Kaggle" height="32">
   </a>
 </p>
@@ -17,7 +17,7 @@
 | Platform | Notebook | Open |
 |---|---|---|
 | Google Colab | `GHX_VOICE_STUDIO.ipynb` | [Open in Colab](https://colab.research.google.com/github/GHX-STUDIO-786/GHX-Voice-Studio-/blob/main/GHX_VOICE_STUDIO.ipynb) |
-| Kaggle | `GHX_VOICE_STUDIO_KAGGLE.ipynb` | [Open Kaggle notebook](https://github.com/GHX-STUDIO-786/GHX-Voice-Studio-/blob/main/GHX_VOICE_STUDIO_KAGGLE.ipynb) |
+| Kaggle | `GHX_VOICE_STUDIO_KAGGLE.ipynb` | [Open Kaggle notebook](https://www.kaggle.com/kernels/welcome?src=https%3A%2F%2Fgithub.com%2FGHX-STUDIO-786%2FGHX-Voice-Studio-%2Fblob%2Fmain%2FGHX_VOICE_STUDIO_KAGGLE.ipynb) |
 
 ## Run the tool
 

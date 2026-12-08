@@ -9,7 +9,7 @@ Run the project in either Google Colab or Kaggle. Each platform has its own note
     <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab">
   </a>
   &nbsp;
-  <a href="https://www.kaggle.com/notebooks/welcome?src=https%3A%2F%2Fgithub.com%2FGHX-STUDIO-786%2FGHX-Voice-Studio-%2Fblob%2Fcloudflare-kaggle-migration-2026-12-01%2FGHX_VOICE_STUDIO_KAGGLE.ipynb">
+  <a href="https://www.kaggle.com/notebooks/welcome?src=https://github.com/GHX-STUDIO-786/GHX-Voice-Studio-/blob/kaggle-cloudflare-restored-2026-12-08/GHX_VOICE_STUDIO_KAGGLE.ipynb">
     <img src="https://kaggle.com/static/images/open-in-kaggle.svg" alt="Open in Kaggle" height="32">
   </a>
 </p>
@@ -19,7 +19,7 @@ Run the project in either Google Colab or Kaggle. Each platform has its own note
 | Platform | Notebook | Launch |
 |---|---|---|
 | Google Colab | `GHX_VOICE_STUDIO.ipynb` (original Colab notebook) | [Open in Colab](https://colab.research.google.com/github/GHX-STUDIO-786/GHX-Voice-Studio-/blob/main/GHX_VOICE_STUDIO.ipynb) |
-| Kaggle | `GHX_VOICE_STUDIO_KAGGLE.ipynb` (Cloudflare access edition) | [Open / Import in Kaggle](https://www.kaggle.com/notebooks/welcome?src=https%3A%2F%2Fgithub.com%2FGHX-STUDIO-786%2FGHX-Voice-Studio-%2Fblob%2Fcloudflare-kaggle-migration-2026-12-01%2FGHX_VOICE_STUDIO_KAGGLE.ipynb) |
+| Kaggle | `GHX_VOICE_STUDIO_KAGGLE.ipynb` (Cloudflare access edition) | [Open / Import in Kaggle](https://www.kaggle.com/notebooks/welcome?src=https://github.com/GHX-STUDIO-786/GHX-Voice-Studio-/blob/kaggle-cloudflare-restored-2026-12-08/GHX_VOICE_STUDIO_KAGGLE.ipynb) |
 
 ### Kaggle setup
 
@@ -52,6 +52,6 @@ It verifies the registered email against existing Cloudflare D1 client records. 
 
 - `main`: original Colab notebook and source.
 - `backup-original-working-2026-12-01`: verified snapshot of the original working repository.
-- `cloudflare-kaggle-migration-2026-12-01`: Kaggle Cloudflare migration edition and this README.
+- `kaggle-cloudflare-restored-2026-12-08`: Kaggle Cloudflare migration edition and this README.
 
 **Note:** Colab and Kaggle use separate notebooks and separate runtime sessions. Changes made in one notebook do not automatically synchronize to the other. The Colab notebook remains on `main`; the Kaggle edition is maintained on the migration branch.

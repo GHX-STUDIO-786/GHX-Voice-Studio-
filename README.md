@@ -4,6 +4,8 @@
 
 <p align="center">
   <a href="https://colab.research.google.com/github/GHX-STUDIO-786/GHX-Voice-Studio-/blob/main/GHX_VOICE_STUDIO.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"></a>
+  &nbsp;&nbsp;
+  <a href="https://www.kaggle.com/kernels/welcome?src=https://github.com/GHX-STUDIO-786/GHX-Voice-Studio-/blob/main/GHX_VOICE_STUDIO_KAGGLE.ipynb"><img src="https://kaggle.com/static/images/open-in-kaggle.svg" alt="Open in Kaggle" height="32"></a>
 </p>
 
 ## Run GHX Voice Studio
